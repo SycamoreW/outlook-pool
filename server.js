@@ -29,7 +29,11 @@ db.exec(`CREATE TABLE IF NOT EXISTS accounts (
   if (!cols.has('tag')) db.exec("ALTER TABLE accounts ADD COLUMN tag TEXT DEFAULT ''");
 }
 
+const { createOutlookMcp } = require('./mcp');
+const outlookMcp = createOutlookMcp({ poolDb: db });
+
 const app = express();
+app.use(outlookMcp.middleware());
 app.use(express.json({ limit: '5mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
